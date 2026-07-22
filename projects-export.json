@@ -1,0 +1,164 @@
+﻿[
+    {
+        "year":  "2024",
+        "id":  "1",
+        "images":  [
+                       "/projects/1-thumb.jpg"
+                   ],
+        "featured":  true,
+        "category":  "Branding",
+        "description":  "Complete brand identity design for a luxury brand. I",
+        "client":  "Luxe Fashion House",
+        "title":  "Branding post",
+        "tools":  [
+                      "Illustrator",
+                      "Photoshop"
+                  ],
+        "thumbnail":  "/projects/1-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "4",
+        "images":  [
+                       "/projects/2-thumb.jpg"
+                   ],
+        "featured":  true,
+        "category":  "Posters",
+        "description":  "poster design for an music festival",
+        "client":  "",
+        "title":  "Music Festival Poster",
+        "tools":  [
+                      "Illustrator"
+                  ],
+        "thumbnail":  "/projects/2-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "6",
+        "images":  [
+                       "/projects/3-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Branding",
+        "description":  " Modern, tech-forward design ",
+        "client":  "",
+        "title":  "Tech Startup Brand post",
+        "tools":  [
+                      "Illustrator"
+                  ],
+        "thumbnail":  "/projects/3-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "7",
+        "images":  [
+                       "/projects/4-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Posters",
+        "description":  "A bold cinematic movie poster featuring dramatic typography, striking color gradients, and a suspenseful visual style designed to capture attention instantly.",
+        "client":  "",
+        "title":  "Movie poster ",
+        "tools":  [
+                      "Photoshop"
+                  ],
+        "thumbnail":  "/projects/4-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "9",
+        "images":  [
+                       "/projects/5-img1.jpg",
+                       "/projects/5-img2.jpg"
+                   ],
+        "featured":  false,
+        "category":  "UI/UX",
+        "description":  "Modern dashboard UI design for an e-commerce analytics platform. ",
+        "client":  "",
+        "title":  "E-Commerce Dashboard",
+        "tools":  [
+                      "Figma"
+                  ],
+        "thumbnail":  "/projects/5-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "12",
+        "images":  [
+                       "/projects/6-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Thumbnails",
+        "description":  "thumbnail designs for a gaming YouTube channel. ",
+        "client":  "",
+        "title":  "Gaming YouTube Thumbnails",
+        "tools":  [
+                      "Photoshop"
+                  ],
+        "thumbnail":  "/projects/6-thumb.jpg"
+    },
+    {
+        "year":  "2026",
+        "id":  "1784752849520",
+        "images":  [
+                       "/projects/7-thumb.jpg"
+                   ],
+        "featured":  true,
+        "category":  "Logos",
+        "description":  "A sleek minimalist logo combining modern typography and geometric design for a professional brand identity",
+        "client":  "",
+        "title":  "logo",
+        "tools":  [
+                      "illustrator"
+                  ],
+        "thumbnail":  "/projects/7-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "1784753199747",
+        "images":  [
+                       "/projects/8-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Social Media",
+        "description":  "A modern social media promotional post designed to showcase digital marketing services with a clean and impactful layout.",
+        "client":  "",
+        "title":  "social media post",
+        "tools":  [
+                      "photoshop"
+                  ],
+        "thumbnail":  "/projects/8-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "1784753375387",
+        "images":  [
+                       "/projects/9-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Flyers",
+        "description":  "A modern science fair poster featuring futuristic elements, vibrant colors, and eye-catching typography.",
+        "client":  "",
+        "title":  "Flyer",
+        "tools":  [
+
+                  ],
+        "thumbnail":  "/projects/9-thumb.jpg"
+    },
+    {
+        "year":  "",
+        "id":  "1784753465521",
+        "images":  [
+                       "/projects/10-thumb.jpg"
+                   ],
+        "featured":  false,
+        "category":  "Product Mockups",
+        "description":  "A luxury cosmetic packaging mockup designed with clean branding and realistic product presentation.",
+        "client":  "",
+        "title":  "cosmetic packaging mockup",
+        "tools":  [
+                      "photoshop"
+                  ],
+        "thumbnail":  "/projects/10-thumb.jpg"
+    }
+]

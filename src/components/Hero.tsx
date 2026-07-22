@@ -72,14 +72,15 @@ function AnimatedBackground() {
 }
 
 const defaultHero = {
-  name: "Zain", headline1: "Graphic", headline2: "Designer &",
-  headline3: "Creative Visual", headline4: "Artist",
-  subtitle: "Premium graphic design portfolio. Transforming ideas into stunning visual experiences.",
+  name: "Zain", headline1: "Hi, I'm", headline2: "Zain",
+  headline3: "Graphic Designer",
+  headline4: "Visual Artist",
+  subtitle: "Transforming ideas into stunning visual experiences. Premium graphic design services for brands that want to stand out.",
   available: true,
 };
 
 const defaultAbout = {
-  yearsExperience: 8, projectsDone: 250, happyClients: 120,
+  yearsExperience: 2, projectsDone: 15, happyClients: 15,
 };
 
 export default function Hero() {

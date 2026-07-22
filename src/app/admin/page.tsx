@@ -4,8 +4,9 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Project, Category } from "@/types";
 import { defaultProjects } from "@/data/projects";
-import { compressImage, safeSave } from "@/lib/imageUtils";
+import { compressImage } from "@/lib/imageUtils";
 import { notifyDataChange } from "@/hooks/useSiteData";
+import { getPortfolioData, savePortfolioData } from "@/lib/firebaseService";
 import {
   LayoutDashboard, FolderPlus, Edit3, Trash2, Save,
   X, Plus, LogOut, Image as ImageIcon,
@@ -93,10 +94,7 @@ function loadSection(key: string, fallback: unknown) {
   return fallback;
 }
 
-function saveSection(key: string, data: unknown) {
-  safeSave(`portfolio-${key}`, data);
-  notifyDataChange();
-}
+let allData: Record<string, unknown> = {};
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<"projects" | "hero" | "about" | "services" | "skills" | "testimonials" | "experience" | "contact" | "settings" | "cv">("projects");
@@ -116,24 +114,24 @@ export default function AdminPage() {
   const [cvName, setCvName] = useState("");
 
   useEffect(() => {
-    const keys: Array<[string, (v: unknown) => void, unknown]> = [
-      ["projects", (v) => setProjects(v as Project[]), defaultProjects],
-      ["hero", (v) => setHero(v as typeof defaultSiteData.hero), defaultSiteData.hero],
-      ["about", (v) => setAbout(v as typeof defaultSiteData.about), defaultSiteData.about],
-      ["contact", (v) => setContact(v as typeof defaultSiteData.contact), defaultSiteData.contact],
-      ["services", (v) => setServices(v as Array<{id: string; title: string; description: string}>), defaultSiteData.services],
-      ["skills", (v) => setSkills(v as Array<{name: string; level: number}>), defaultSiteData.skills],
-      ["testimonials", (v) => setTestimonials(v as Array<{id: string; name: string; role: string; company: string; content: string; rating: number}>), defaultSiteData.testimonials],
-      ["experiences", (v) => setExperiences(v as Array<{id: string; title: string; company: string; period: string; description: string}>), defaultSiteData.experiences],
-      ["metaTitle", (v) => setMetaTitle(v as string), defaultSiteData.metaTitle],
-      ["metaDesc", (v) => setMetaDesc(v as string), defaultSiteData.metaDescription],
-      ["cvFile", (v) => setCvFile(v as string), ""],
-      ["cvName", (v) => setCvName(v as string), ""],
-    ];
-    keys.forEach(([key, setter, fallback]) => {
-      const saved = localStorage.getItem(`portfolio-${key}`);
-      if (saved) { try { setter(JSON.parse(saved)); } catch { /* keep default */ } }
-    });
+    (async () => {
+      const remote = await getPortfolioData();
+      if (remote) {
+        allData = remote;
+        if (remote.projects) setProjects(remote.projects as Project[]);
+        if (remote.hero) setHero(remote.hero as typeof defaultSiteData.hero);
+        if (remote.about) setAbout(remote.about as typeof defaultSiteData.about);
+        if (remote.contact) setContact(remote.contact as typeof defaultSiteData.contact);
+        if (remote.services) setServices(remote.services as Array<{id: string; title: string; description: string}>);
+        if (remote.skills) setSkills(remote.skills as Array<{name: string; level: number}>);
+        if (remote.testimonials) setTestimonials(remote.testimonials as Array<{id: string; name: string; role: string; company: string; content: string; rating: number}>);
+        if (remote.experiences) setExperiences(remote.experiences as Array<{id: string; title: string; company: string; period: string; description: string}>);
+        if (remote.metaTitle) setMetaTitle(remote.metaTitle as string);
+        if (remote.metaDesc) setMetaDesc(remote.metaDesc as string);
+        if (remote.cvFile) setCvFile(remote.cvFile as string);
+        if (remote.cvName) setCvName(remote.cvName as string);
+      }
+    })();
   }, []);
 
   const [editingProject, setEditingProject] = useState<Project | null>(null);
@@ -146,16 +144,26 @@ export default function AdminPage() {
     setTimeout(() => setToast(null), 2500);
   };
 
-  const handleSaveProjects = (updated: Project[]) => { setProjects(updated); saveSection("projects", updated); showToast("Projects saved!"); };
-  const handleSaveHero = () => { saveSection("hero", hero); showToast("Hero section saved!"); };
-  const handleSaveAbout = () => { saveSection("about", about); showToast("About section saved!"); };
-  const handleSaveContact = () => { saveSection("contact", contact); showToast("Contact saved!"); };
-  const handleSaveServices = () => { saveSection("services", services); showToast("Services saved!"); };
-  const handleSaveSkills = () => { saveSection("skills", skills); showToast("Skills saved!"); };
-  const handleSaveTestimonials = () => { saveSection("testimonials", testimonials); showToast("Testimonials saved!"); };
-  const handleSaveExperiences = () => { saveSection("experiences", experiences); showToast("Experience saved!"); };
-  const handleSaveMeta = () => { saveSection("metaTitle", metaTitle); saveSection("metaDesc", metaDesc); showToast("SEO settings saved!"); };
-  const handleSaveCv = () => { saveSection("cvFile", cvFile); saveSection("cvName", cvName); showToast("CV saved!"); };
+  const saveAll = async (extra?: Record<string, unknown>) => {
+    const payload: Record<string, unknown> = {
+      projects, hero, about, contact, services, skills, testimonials, experiences, metaTitle, metaDesc, cvFile, cvName,
+      ...extra,
+    };
+    allData = payload;
+    await savePortfolioData(payload);
+    notifyDataChange();
+  };
+
+  const handleSaveProjects = async (updated: Project[]) => { setProjects(updated); await saveAll({ projects: updated }); showToast("Projects saved!"); };
+  const handleSaveHero = async () => { await saveAll({ hero }); showToast("Hero section saved!"); };
+  const handleSaveAbout = async () => { await saveAll({ about }); showToast("About section saved!"); };
+  const handleSaveContact = async () => { await saveAll({ contact }); showToast("Contact saved!"); };
+  const handleSaveServices = async () => { await saveAll({ services }); showToast("Services saved!"); };
+  const handleSaveSkills = async () => { await saveAll({ skills }); showToast("Skills saved!"); };
+  const handleSaveTestimonials = async () => { await saveAll({ testimonials }); showToast("Testimonials saved!"); };
+  const handleSaveExperiences = async () => { await saveAll({ experiences }); showToast("Experience saved!"); };
+  const handleSaveMeta = async () => { await saveAll({ metaTitle, metaDesc }); showToast("SEO settings saved!"); };
+  const handleSaveCv = async () => { await saveAll({ cvFile, cvName }); showToast("CV saved!"); };
 
   const handleCreateProject = () => {
     const newProject: Project = { ...formData, id: Date.now().toString() };

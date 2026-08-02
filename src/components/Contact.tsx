@@ -6,20 +6,38 @@ import { useSiteData } from "@/hooks/useSiteData";
 import { Mail, Phone, MapPin, Send, Globe, AtSign, MessageCircle, ExternalLink, CheckCircle } from "lucide-react";
 
 const defaultContact = {
-  email: "hello@zain.com", phone: "+1 (555) 123-4567", whatsapp: "+15551234567",
-  linkedin: "https://linkedin.com/in/yourprofile", behance: "https://behance.net/yourprofile",
-  instagram: "https://instagram.com/yourprofile", location: "New York, NY",
+  email: "huzailanasari8@gmail.com", phone: "03282789887", whatsapp: "+15551234567",
+  linkedin: "https://www.linkedin.com/in/zain-ansari-1361722b7/", behance: "", instagram: "",
+  location: "Karachi Pakistan",
 };
 
 export default function Contact() {
   const contact = useSiteData("contact", defaultContact);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setError("");
     setSubmitted(true);
-    setTimeout(() => { setSubmitted(false); setFormData({ name: "", email: "", subject: "", message: "" }); }, 3000);
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/huzailanasari8@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _subject: formData.subject || "Portfolio Contact",
+          message: formData.message,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed to send");
+      setTimeout(() => { setSubmitted(false); setFormData({ name: "", email: "", subject: "", message: "" }); }, 3000);
+    } catch {
+      setSubmitted(false);
+      setError("Message send nahi hua. Dobara try karo ya email karo: huzailanasari8@gmail.com");
+    }
   };
 
   return (
@@ -78,6 +96,7 @@ export default function Contact() {
                 <input type="text" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required className="w-full px-5 py-3.5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all" placeholder="Project inquiry" /></div>
               <div className="mb-6"><label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Message</label>
                 <textarea value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} required rows={5} className="w-full px-5 py-3.5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 transition-all resize-none" placeholder="Tell me about your project..." /></div>
+              {error && <p className="mb-4 p-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-sm">{error}</p>}
               <button type="submit" disabled={submitted}
                 className="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-semibold transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/25 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                 {submitted ? <><CheckCircle size={20} /> Message Sent!</> : <><Send size={20} /> Send Message</>}
